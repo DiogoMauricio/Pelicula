@@ -1,0 +1,33 @@
+@model peliculas.Models.MovieSuggestion
+@{
+    ViewData["Title"] = "Sugerir Película";
+}
+<h2>Sugerir una nueva película</h2>
+<form asp-action="Suggest" method="post">
+    <div>
+        <label>Título:</label>
+        <input asp-for="Title" />
+        <span asp-validation-for="Title" style="color:red"></span>
+    </div>
+    <div>
+        <label>Categoría:</label>
+        <select asp-for="Category">
+            <option value="">Seleccione...</option>
+            @foreach (var cat in ViewBag.Categories as List<string>)
+            {
+                <option value="@cat">@cat</option>
+            }
+        </select>
+        <span asp-validation-for="Category" style="color:red"></span>
+    </div>
+    <div>
+        <label>Descripción:</label>
+        <textarea asp-for="Description"></textarea>
+        <span asp-validation-for="Description" style="color:red"></span>
+    </div>
+    <button type="submit">Enviar sugerencia</button>
+</form>
+<a href="@Url.Action("Index", "Movies")">Volver a categorías</a>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

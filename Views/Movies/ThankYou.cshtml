@@ -1,0 +1,9 @@
+@{
+    ViewData["Title"] = "¡Gracias!";
+}
+<h2>¡Gracias por tu sugerencia!</h2>
+@if (ViewBag.Title != null)
+{
+    <p>La película <strong>@ViewBag.Title</strong> será revisada y pronto se agregará.</p>
+}
+<a href="@Url.Action("Index", "Movies")">Volver a categorías</a>

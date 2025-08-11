@@ -1,0 +1,12 @@
+@model List<peliculas.Models.Movie>
+@{
+    ViewData["Title"] = "Películas en " + ViewBag.Category;
+}
+<h2>Películas en @ViewBag.Category</h2>
+<ul>
+@foreach (var movie in Model)
+{
+    <li><strong>@movie.Title</strong>: @movie.Description</li>
+}
+</ul>
+<a href="@Url.Action("Index", "Movies")">Volver a categorías</a>
